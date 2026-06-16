@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GAAC | Global Astronomy & Astrophysics Competition — STEM October</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom Sharp Fonts: Neue Machina (via fontshare alternative) + General Sans -->
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'General Sans', sans-serif;
+      background: #03050c;
+      color: #edf2fc;
+      line-height: 1.45;
+      scroll-behavior: smooth;
+    }
+
+    /* Ultra-sharp engineered background */
+    .engineered-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 10%, #0b1120, #010205);
+      z-index: -2;
+    }
+    .engineered-bg::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        repeating-linear-gradient(0deg, rgba(59,130,246,0.04) 0px, rgba(59,130,246,0.04) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(59,130,246,0.04) 0px, rgba(59,130,246,0.04) 1px, transparent 1px, transparent 3px);
+      background-size: 12px 12px;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 44px;
+    }
+
+    /* HEADER — razor sharp, minimal */
+    header {
+      background: rgba(1, 3, 8, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1e2f4a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 18px 0;
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .logo .main {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      background: linear-gradient(115deg, #fff, #7aaeff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo .sub {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: #8aa9d9;
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #eef2ff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #3b82f6;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #3b82f6;
+      padding: 8px 22px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #bbd7ff;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: rgba(59,130,246,0.12);
+      border-color: #60a5fa;
+    }
+
+    /* HERO — asymmetric brutalist grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
+      padding: 100px 0 90px;
+      align-items: center;
+    }
+    .hero-left .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172acc;
+      padding: 4px 14px;
+      border-radius: 24px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border: 1px solid #3b82f6;
+      margin-bottom: 24px;
+    }
+    .hero-left h1 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 3.8rem;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      line-height: 1.2;
+      background: linear-gradient(to right, #ffffff, #9ac2ff, #3b82f6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .host-stamp {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #9ab3df;
+      margin: 16px 0 20px;
+      border-left: 3px solid #3b82f6;
+      padding-left: 14px;
+    }
+    .hero-left p {
+      color: #c7d9f0;
+      max-width: 90%;
+      margin-bottom: 32px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1e3a8a;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+    .hero-right {
+      background: rgba(8, 14, 28, 0.6);
+      border: 1px solid #2a3a60;
+      border-radius: 24px;
+      padding: 32px;
+      backdrop-filter: blur(8px);
+    }
+    .stat-blocks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      text-align: center;
+      margin: 16px 0;
+    }
+    .stat-number {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #3b82f6;
+      font-family: 'Clash Display', monospace;
+    }
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-left p { max-width: 100%; }
+      .host-stamp { border-left: none; text-align: center; }
+      .btn-group { justify-content: center; }
+    }
+
+    /* SECTION TITLES — architectural */
+    .section-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin: 56px 0 28px 0;
+      border-left: 5px solid #3b82f6;
+      padding-left: 28px;
+    }
+
+    /* CARDS — sharp, no rounded corners on some, brutalist touches */
+    .grid-raw {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+      margin: 32px 0 48px;
+    }
+    .card-sharp {
+      background: #0e162be6;
+      border-radius: 16px;
+      padding: 32px 28px;
+      border: 1px solid #2a3a60;
+      transition: all 0.2s ease;
+    }
+    .card-sharp:hover {
+      border-color: #3b82f6;
+      transform: translateY(-3px);
+      background: #121c36;
+    }
+    .card-sharp i {
+      font-size: 2rem;
+      color: #3b82f6;
+      margin-bottom: 20px;
+    }
+
+    /* RULES — modular & rigid */
+    .rules-modular {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 32px 0 48px;
+    }
+    .rule-mod {
+      background: #0a1022e6;
+      border-left: 4px solid #3b82f6;
+      padding: 24px;
+      border-radius: 12px;
+    }
+    .rule-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #3b82f6;
+      font-family: monospace;
+      margin-bottom: 12px;
+    }
+
+    /* TIMELINE — strict horizontal blocks */
+    .timeline-strict {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 32px 0 56px;
+    }
+    .timeline-node {
+      flex: 1;
+      min-width: 160px;
+      background: #0b1127e6;
+      padding: 20px;
+      border-top: 3px solid #3b82f6;
+      border-radius: 8px;
+    }
+    .timeline-date {
+      font-weight: 800;
+      color: #60a5fa;
+      font-size: 0.8rem;
+    }
+
+    /* AWARDS */
+    .awards-stack {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      margin: 40px 0;
+    }
+    .award-piece {
+      background: #111a30e6;
+      padding: 24px 22px;
+      text-align: center;
+      width: 220px;
+      border-radius: 20px;
+      border: 1px solid #2e4a7a;
+    }
+
+    /* STATS ROW */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      background: #030917b3;
+      border-radius: 20px;
+      padding: 32px 48px;
+      margin: 40px 0 60px;
+      border: 1px solid #2d4a7a;
+    }
+
+    /* CONTRIBUTORS */
+    .contrib-raw {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      margin: 40px 0;
+    }
+    .contrib-card {
+      background: #0f1730e6;
+      padding: 20px 24px;
+      text-align: center;
+      width: 200px;
+      border-radius: 20px;
+    }
+
+    /* FAQ ACCORDION */
+    .faq-accordion {
+      background: #0b1129e6;
+      border-radius: 20px;
+      margin-bottom: 40px;
+    }
+    .faq-item {
+      padding: 22px 32px;
+      border-bottom: 1px solid #253a5a;
+      cursor: pointer;
+    }
+    .faq-question {
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      color: #bdd4ff;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 130px;
+      margin-top: 16px;
+    }
+
+    footer {
+      background: #01040ce0;
+      border-top: 1px solid #2d3a5e;
+      margin-top: 80px;
+      padding: 48px 0 32px;
+    }
+
+    @media (max-width: 780px) {
+      .container { padding: 0 24px; }
+      .hero-left h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="engineered-bg"></div>
+
+<header>
+  <div class="container nav-flex">
+    <div class="logo">
+      <span class="main">GAAC</span>
+      <span class="sub">GLOBAL ASTROPHYSICS OLYMPIAD</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about">Mission</a><a href="#rules">Regulations</a><a href="#format">Exams</a>
+      <a href="#timeline">Schedule</a><a href="#awards">Awards</a><a href="#contributors">Partners</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div><button class="btn-outline" id="loginNavBtn"><i class="fas fa-user-astronaut"></i> Login</button></div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <!-- Hero Section — asymmetric & sharp -->
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="badge"><i class="fas fa-globe"></i> IAU ENDORSED · MMXXVI</div>
+        <h1>Global Astronomy<br>& Astrophysics Competition</h1>
+        <div class="host-stamp"><i class="fas fa-school"></i> Hosted by STEM High School for Boys - 6th of October</div>
+        <p>Inspired by IPhO & IAAC — theoretical rigor, observational intensity, and real cosmic data challenges. Bangalore & Global Nodes | 12–18 October 2026</p>
+        <div class="btn-group">
+          <button class="btn-primary" id="applyHeroBtn"><i class="fas fa-rocket"></i> Apply Now</button>
+          <button class="btn-outline" id="kitHeroBtn"><i class="fas fa-download"></i> Regulations Kit</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="stat-blocks">
+          <div><span class="stat-number">78</span><br>Nations</div>
+          <div><span class="stat-number">2.1k+</span><br>Alumni</div>
+          <div><span class="stat-number">68</span><br>Medal teams</div>
+          <div><span class="stat-number">$450k</span><br>Scholarships</div>
+        </div>
+        <hr style="border-color:#2a3a60; margin: 20px 0;">
+        <p style="font-size:0.75rem; text-align:center;">Top performers receive IAU research internships</p>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div><span class="stat-number">15+</span><br>Years legacy</div>
+      <div><span class="stat-number">100%</span><br>Remote option</div>
+      <div><span class="stat-number">40+</span><br>Nation hubs</div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+      <h2 class="section-title">Charter & Scientific Mission</h2>
+      <div class="grid-raw">
+        <div class="card-sharp"><i class="fas fa-chalkboard"></i><h3 style="margin: 12px 0;">Academic Rigor</h3><p>Problems by IAU researchers & olympiad gold medalists. Deep conceptual astrophysics.</p></div>
+        <div class="card-sharp"><i class="fas fa-telescope"></i><h3 style="margin: 12px 0;">Observational Prowess</h3><p>Remote telescopes, CCD photometry, spectroscopy — IAAC legacy.</p></div>
+        <div class="card-sharp"><i class="fas fa-chart-line"></i><h3 style="margin: 12px 0;">Data Science Frontier</h3><p>Gaia/TESS analysis via Python. Astro-informatics challenge.</p></div>
+      </div>
+    </section>
+
+    <!-- Official Rules (sharp blocks) -->
+    <section id="rules">
+      <h2 class="section-title">Codex & Competition Rules</h2>
+      <div class="rules-modular">
+        <div class="rule-mod"><div class="rule-num">01</div><strong>Eligibility</strong><br>Born after 1 Jan 2006, secondary education.</div>
+        <div class="rule-mod"><div class="rule-num">02</div><strong>National Delegation</strong><br>Max 6 contestants + 2 leaders.</div>
+        <div class="rule-mod"><div class="rule-num">03</div><strong>Examination Structure</strong><br>Theory (5h) · Observation (4h) · Data (4h). Weights 40/30/30.</div>
+        <div class="rule-mod"><div class="rule-num">04</div><strong>Proctoring</strong><br>Dual-camera remote / on-site invigilation.</div>
+        <div class="rule-mod"><div class="rule-num">05</div><strong>Medal Thresholds</strong><br>Gold (top 10%), Silver (20%), Bronze (30%).</div>
+        <div class="rule-mod"><div class="rule-num">06</div><strong>Appeals</strong><br>Written appeal within 2h after results.</div>
+      </div>
+      <div style="background:#0a1022cc; padding: 20px; border-radius: 16px; text-align:center; margin-bottom: 30px;"><i class="fas fa-gavel"></i> Full statute in Official Compendium. Amendments by General Assembly.</div>
+    </section>
+
+    <!-- Format -->
+    <section id="format">
+      <h2 class="section-title">Tripartite Examination</h2>
+      <div class="grid-raw">
+        <div class="card-sharp"><i class="fas fa-brain"></i><h3>Theoretical Thesis</h3><p>Stellar dynamics, cosmology, exoplanets. Weight 40%.</p></div>
+        <div class="card-sharp"><i class="fas fa-moon"></i><h3>Observation & Practical</h3><p>Night-sky ID, telescope control, photometry. Weight 30%.</p></div>
+        <div class="card-sharp"><i class="fas fa-chart-simple"></i><h3>Astro-Informatics</h3><p>Real surveys (Gaia, TESS) via Python. Weight 30%.</p></div>
+      </div>
+    </section>
+
+    <!-- Timeline sharp -->
+    <section id="timeline">
+      <h2 class="section-title">Official Timeline — MMXXVI</h2>
+      <div class="timeline-strict">
+        <div class="timeline-node"><div class="timeline-date">15 Dec 2025</div><div>Call for Coordinators</div></div>
+        <div class="timeline-node"><div class="timeline-date">1 Apr 2026</div><div>Registration Opens</div></div>
+        <div class="timeline-node"><div class="timeline-date">20–30 May</div><div>National Qualifiers</div></div>
+        <div class="timeline-node"><div class="timeline-date">16 Jul 2026</div><div>Semifinal Results</div></div>
+        <div class="timeline-node"><div class="timeline-date">5–10 Sep</div><div>Data Challenge</div></div>
+        <div class="timeline-node"><div class="timeline-date">12–18 Oct</div><div>Grand Finals</div></div>
+      </div>
+    </section>
+
+    <!-- Awards -->
+    <section id="awards">
+      <h2 class="section-title">Laurels & Recognition</h2>
+      <div class="awards-stack">
+        <div class="award-piece"><i class="fas fa-crown" style="font-size:2rem; color:#fbbf24;"></i><div style="font-size:1.8rem; font-weight:800;">Gold</div><div>$3,500 grant · IAU research</div></div>
+        <div class="award-piece"><i class="fas fa-medal" style="font-size:2rem; color:#a0c4ff;"></i><div style="font-size:1.8rem; font-weight:800;">Silver</div><div>$1,800 · imaging kit</div></div>
+        <div class="award-piece"><i class="fas fa-award" style="font-size:2rem; color:#cd7f32;"></i><div style="font-size:1.8rem; font-weight:800;">Bronze</div><div>$950 · masterclass</div></div>
+        <div class="award-piece"><i class="fas fa-chart-line"></i><div style="font-weight:800;">Special Prizes</div><div>Data Pioneer · Stellar Cup</div></div>
+      </div>
+      <p style="background:#0f172ad9; border-radius: 16px; padding: 16px; text-align:center;"><i class="fas fa-gem"></i> Archimedes Award for Astro-Informatics: €3,000 + ESO visit.</p>
+    </section>
+
+    <!-- Contributors -->
+    <section id="contributors">
+      <h2 class="section-title">Global Patrons & Scientific Council</h2>
+      <div class="contrib-raw">
+        <div class="contrib-card"><i class="fas fa-university"></i><div><strong>IAU</strong></div><div>Scientific Patronage</div></div>
+        <div class="contrib-card"><i class="fas fa-satellite"></i><div><strong>ESO</strong></div><div>Instrumental Partner</div></div>
+        <div class="contrib-card"><i class="fas fa-chalkboard-user"></i><div><strong>IPhO/IAAC Alumni</strong></div><div>Advisors</div></div>
+        <div class="contrib-card"><i class="fas fa-user-astronaut"></i><div><strong>Dr. A. Ghosh</strong></div><div>Chair</div></div>
+        <div class="contrib-card"><i class="fas fa-laptop-code"></i><div><strong>Rubin Obs.</strong></div><div>Data Sponsor</div></div>
+      </div>
+      <div style="background:#0c1129cc; border-radius: 20px; padding: 24px; text-align:center;"><i class="fas fa-users"></i> <strong>Academic Council:</strong> 28 astronomers + STEM October faculty.</div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources">
+      <h2 class="section-title">Preparation & Archives</h2>
+      <div class="grid-raw">
+        <div class="card-sharp"><i class="fas fa-book"></i><h3>Syllabus</h3><p>IAU-aligned curriculum.</p><button class="btn-outline" style="margin-top:16px;" id="syllabusBtn">Download</button></div>
+        <div class="card-sharp"><i class="fas fa-database"></i><h3>Problem Archive</h3><p>Past papers 2021–2025.</p><button class="btn-outline" id="archiveBtn">Explore</button></div>
+        <div class="card-sharp"><i class="fas fa-chalkboard"></i><h3>Masterclasses</h3><p>Nobel laureate lectures.</p><button class="btn-outline" id="lectureBtn">Watch</button></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2 class="section-title">Frequent Inquiries</h2>
+      <div class="faq-accordion">
+        <div class="faq-item"><div class="faq-question">Eligibility? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Born after 1 Jan 2006, secondary school, no university degree.</div></div>
+        <div class="faq-item"><div class="faq-question">In-person or remote? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Hybrid: Bangalore on-site or virtual proctored exams & remote telescopes.</div></div>
+        <div class="faq-item"><div class="faq-question">Financial aid? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Need-based waivers for 40%, travel bursaries for finalists.</div></div>
+        <div class="faq-item"><div class="faq-question">Medal thresholds? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Gold top 10%, Silver next 20%, Bronze next 30%.</div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 28px;">
+      <div><i class="fas fa-envelope"></i> gaac@stemoctober.edu.eg  |  <i class="fas fa-phone-alt"></i> +20 2 3835 1234</div>
+      <div><i class="fab fa-twitter"></i> <i class="fab fa-linkedin-in"></i> <i class="fab fa-youtube"></i> @gaac_global</div>
+    </div>
+    <div style="text-align: center; margin-top: 48px; font-size: 0.7rem; border-top: 1px solid #2f4168; padding-top: 28px;">© MMXXVI GAAC · Global Astronomy & Astrophysics Competition. Hosted by STEM High School for Boys - 6th of October. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // FAQ interactive
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    const q = item.querySelector('.faq-question');
+    q.addEventListener('click', () => {
+      const active = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!active) item.classList.add('active');
+    });
+  });
+
+  function toastMessage(msg) {
+    let t = document.createElement('div');
+    t.innerText = msg;
+    t.style.position = 'fixed';
+    t.style.bottom = '28px';
+    t.style.right = '28px';
+    t.style.backgroundColor = '#0f172fe6';
+    t.style.color = '#f0f5ff';
+    t.style.padding = '12px 24px';
+    t.style.borderRadius = '8px';
+    t.style.borderLeft = '4px solid #3b82f6';
+    t.style.fontWeight = '500';
+    t.style.backdropFilter = 'blur(12px)';
+    t.style.zIndex = '1000';
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3000);
+  }
+
+  document.getElementById('loginNavBtn').addEventListener('click', () => window.location.href = 'login.html');
+  document.getElementById('applyHeroBtn').addEventListener('click', () => toastMessage('✨ Applications open January 2026. Prepare nomination.'));
+  document.getElementById('kitHeroBtn').addEventListener('click', () => toastMessage('📘 Official Regulations Kit — rulebook & syllabus.'));
+  document.getElementById('syllabusBtn').addEventListener('click', () => toastMessage('📖 GAAC Syllabus MMXXVI — full curriculum.'));
+  document.getElementById('archiveBtn').addEventListener('click', () => toastMessage('🗂️ Problem archive 2021–2025 + datasets.'));
+  document.getElementById('lectureBtn').addEventListener('click', () => toastMessage('🎥 Masterclass series: 50+ hours.'));
+
+  document.querySelectorAll('.nav-links a, .btn-primary, .btn-outline[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      let hash = this.getAttribute('href');
+      if (hash && hash.startsWith('#')) {
+        e.preventDefault();
+        let target = document.querySelector(hash);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>

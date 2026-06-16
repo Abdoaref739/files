@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GAAC Login | Global Astronomy & Astrophysics Competition</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Premium Fonts: General Sans + Satoshi (sharp & modern) -->
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'General Sans', 'Satoshi', sans-serif;
+      background: #04060e;
+      color: #edf2fc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Sharp cosmic background */
+    .sharp-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 25% 20%, #0a1020, #020408);
+      z-index: -2;
+    }
+    .sharp-bg::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* Main container - split layout */
+    .login-container {
+      width: 100%;
+      max-width: 1300px;
+      margin: 40px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(8, 12, 25, 0.75);
+      backdrop-filter: blur(20px);
+      border-radius: 32px;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    }
+
+    /* Left side - branding */
+    .login-brand {
+      background: linear-gradient(135deg, rgba(15, 25, 55, 0.9), rgba(5, 10, 25, 0.95));
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    .logo-area .logo-main {
+      font-family: 'General Sans', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #ffffff, #60a5fa);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo-area .logo-sub {
+      font-size: 0.7rem;
+      color: #8aa9d9;
+      margin-top: 4px;
+    }
+    .brand-message {
+      margin: 60px 0;
+    }
+    .brand-message h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #fff, #93c5fd);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .brand-message p {
+      color: #b9cef0;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    .competition-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59,130,246,0.15);
+      padding: 8px 16px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid #3b82f6;
+      width: fit-content;
+    }
+    .footer-note {
+      font-size: 0.7rem;
+      color: #6e8bb8;
+      margin-top: 40px;
+    }
+
+    /* Right side - login form */
+    .login-form-section {
+      padding: 48px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .form-header {
+      margin-bottom: 36px;
+    }
+    .form-header h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .form-header p {
+      color: #9ab3df;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+    .input-group {
+      margin-bottom: 24px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #cbdff5;
+    }
+    .input-group input {
+      width: 100%;
+      background: rgba(2, 5, 15, 0.7);
+      border: 1.5px solid #2a3a60;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: #fff;
+      font-family: 'Satoshi', monospace;
+      transition: 0.2s;
+    }
+    .input-group input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      background: rgba(10, 20, 40, 0.9);
+    }
+    .input-group input::placeholder {
+      color: #5a6e8c;
+    }
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0 28px;
+      font-size: 0.8rem;
+    }
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .forgot-link {
+      color: #60a5fa;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .forgot-link:hover {
+      color: #93c5fd;
+    }
+    .btn-login {
+      width: 100%;
+      background: linear-gradient(95deg, #1e3a8a, #2563eb);
+      border: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .btn-login:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(95deg, #2563eb, #3b82f6);
+    }
+    .register-link {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #9bb5e0;
+    }
+    .register-link a {
+      color: #60a5fa;
+      text-decoration: none;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 28px 0;
+      color: #4a6085;
+      font-size: 0.75rem;
+    }
+    .divider hr {
+      flex: 1;
+      border: none;
+      height: 1px;
+      background: #2a3a60;
+    }
+    .google-btn {
+      width: 100%;
+      background: transparent;
+      border: 1.5px solid #2f4570;
+      padding: 12px;
+      border-radius: 14px;
+      font-weight: 500;
+      color: #cbdff5;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .google-btn:hover {
+      background: rgba(59,130,246,0.1);
+      border-color: #3b82f6;
+    }
+
+    @media (max-width: 900px) {
+      .login-container {
+        grid-template-columns: 1fr;
+        margin: 20px;
+      }
+      .login-brand {
+        border-right: none;
+        border-bottom: 1px solid rgba(59,130,246,0.3);
+        padding: 32px;
+      }
+      .brand-message {
+        margin: 30px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="sharp-bg"></div>
+
+<div class="login-container">
+  <!-- Left Branding Side -->
+  <div class="login-brand">
+    <div class="logo-area">
+      <div class="logo-main">GAAC</div>
+      <div class="logo-sub">GLOBAL ASTROPHYSICS OLYMPIAD</div>
+    </div>
+    <div class="brand-message">
+      <div class="competition-badge">
+        <i class="fas fa-telescope"></i> IAU ENDORSED · 2026
+      </div>
+      <h2>Access your<br>Astronomy Portal</h2>
+      <p>Login to manage your registration, access past papers, submit data challenges, and track your journey in the Global Astronomy & Astrophysics Competition — hosted by STEM High School for Boys - 6th of October.</p>
+    </div>
+    <div class="footer-note">
+      <i class="fas fa-shield-alt"></i> Secure participant gateway
+    </div>
+  </div>
+
+  <!-- Right Form Side -->
+  <div class="login-form-section">
+    <div class="form-header">
+      <h3>Welcome back</h3>
+      <p>Sign in to continue your olympiad experience</p>
+    </div>
+
+    <form id="loginForm" action="#" method="POST">
+      <div class="input-group">
+        <label for="email"><i class="fas fa-envelope" style="margin-right: 6px;"></i> Email Address</label>
+        <input type="email" id="email" name="email" placeholder="participant@gaac.org" required>
+      </div>
+      <div class="input-group">
+        <label for="password"><i class="fas fa-lock" style="margin-right: 6px;"></i> Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+      </div>
+      <div class="options-row">
+        <label class="checkbox">
+          <input type="checkbox" id="remember" style="width: 16px; height: 16px; accent-color: #3b82f6;"> <span>Remember me</span>
+        </label>
+        <a href="#" class="forgot-link" id="forgotPasswordBtn">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn-login" id="loginBtn">
+        <i class="fas fa-arrow-right-to-bracket"></i> Sign In
+      </button>
+    </form>
+
+    <div class="divider">
+      <hr><span>OR</span><hr>
+    </div>
+
+    <button class="google-btn" id="googleLoginBtn">
+      <i class="fab fa-google"></i> Continue with Google
+    </button>
+
+    <div class="register-link">
+      Don't have an account? <a href="#" id="registerRedirect">Create account →</a>
+    </div>
+    <div style="margin-top: 32px; text-align: center; font-size: 0.7rem; color: #5d79a3;">
+      <i class="fas fa-graduation-cap"></i> STEM High School for Boys - 6th of October · Official GAAC Portal
+    </div>
+  </div>
+</div>
+
+<script>
+  // Demo interactive toasts for login simulation (sharp, non-intrusive)
+  function showToast(message, isError = false) {
+    let toast = document.createElement('div');
+    toast.innerText = message;
+    toast.style.position = 'fixed';
+    toast.style.bottom = '30px';
+    toast.style.right = '30px';
+    toast.style.backgroundColor = isError ? '#7f1a1a' : '#0f172fe6';
+    toast.style.color = '#f0f5ff';
+    toast.style.padding = '14px 28px';
+    toast.style.borderRadius = '12px';
+    toast.style.borderLeft = isError ? '4px solid #ef4444' : '4px solid #3b82f6';
+    toast.style.fontWeight = '500';
+    toast.style.backdropFilter = 'blur(12px)';
+    toast.style.zIndex = '1000';
+    toast.style.fontFamily = "'General Sans', sans-serif";
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3200);
+  }
+
+  // Login simulation (demo)
+  const loginForm = document.getElementById('loginForm');
+  const emailInput = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+
+  loginForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value.trim();
+
+    if (!email || !password) {
+      showToast('❌ Please enter both email and password.', true);
+      return;
+    }
+    if (!email.includes('@')) {
+      showToast('❌ Please enter a valid email address.', true);
+      return;
+    }
+    // Demo success simulation (any non-empty credentials)
+    showToast('✅ Login successful! Redirecting to participant dashboard...');
+    // Simulate redirect after 1.2s
+    setTimeout(() => {
+      window.location.href = '#'; // stays on same page but simulates; in real scenario would redirect
+      showToast('✨ Welcome to GAAC Portal — explore resources & track your progress.');
+    }, 1200);
+  });
+
+  // Forgot password simulation
+  const forgotBtn = document.getElementById('forgotPasswordBtn');
+  forgotBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    showToast('📧 Password reset link sent to your registered email (demo).');
+  });
+
+  // Google login simulation
+  const googleBtn = document.getElementById('googleLoginBtn');
+  googleBtn.addEventListener('click', function() {
+    showToast('🔐 Google authentication (demo) — would redirect to OAuth.');
+  });
+
+  // Register redirect simulation
+  const registerLink = document.getElementById('registerRedirect');
+  registerLink.addEventListener('click', function(e) {
+    e.preventDefault();
+    showToast('📝 Registration page opens January 2026. Stay tuned for early enrolment.');
+  });
+
+  // Optional: simple client-side validation style
+  const inputs = document.querySelectorAll('input');
+  inputs.forEach(input => {
+    input.addEventListener('focus', function() {
+      this.style.borderColor = '#3b82f6';
+    });
+    input.addEventListener('blur', function() {
+      if (!this.value) this.style.borderColor = '#2a3a60';
+      else this.style.borderColor = '#3b82f6';
+    });
+  });
+</script>
+</body>
+</html>
